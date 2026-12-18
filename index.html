@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 송년회 초대장</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b1230;font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#fff;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;min-height:100vh;background:linear-gradient(180deg,#0b1230,#1a2250 60%,#2b1d4f);position:relative;overflow:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+section{position:relative;z-index:2;padding:64px 28px;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.year{font-size:14px;letter-spacing:.5em;color:#f5d98b;animation:fade 1.5s both}
+h1{font-size:40px;line-height:1.3;margin:20px 0;font-weight:800;animation:rise 1.4s .4s both;background:linear-gradient(90deg,#f5d98b,#fff,#f5d98b);background-size:200%;-webkit-background-clip:text;color:transparent;animation:rise 1.4s .4s both,shine 4s linear infinite}
+.sub{color:#cfd6ff;font-size:15px;animation:fade 1.5s 1s both}
+.scroll{position:absolute;bottom:32px;font-size:13px;color:#f5d98b;animation:bounce 1.6s infinite}
+.tree{font-size:64px;margin-bottom:12px;animation:sway 3s ease-in-out infinite}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(245,217,139,.35);border-radius:20px;padding:26px;margin:18px 0;backdrop-filter:blur(6px);opacity:0;transform:translateY(40px);transition:all .9s}
+.card.show{opacity:1;transform:none}
+.card h2{color:#f5d98b;font-size:13px;letter-spacing:.3em;margin-bottom:10px}
+.card p{font-size:18px;line-height:1.7}
+.card small{color:#b8c0f0;font-size:13px}
+.msg{line-height:2;color:#e4e8ff}
+button,a.btn{display:block;width:100%;padding:16px;margin:10px 0;border:0;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.yes{background:#f5d98b;color:#1a2250}
+.no{background:transparent;color:#fff;border:1px solid #6b74b8}
+.ok{display:none;color:#f5d98b;font-size:18px;margin-top:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200%}}
+@keyframes bounce{50%{transform:translateY(8px)}}
+@keyframes sway{50%{transform:rotate(6deg) scale(1.06)}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+<section class="hero">
+  <div class="tree">🎄</div>
+  <div class="year">YEAR-END PARTY 2026</div>
+  <h1>올해도 수고했어요<br>송년회에 초대합니다</h1>
+  <p class="sub">한 해의 마무리를 함께해요 ✨</p>
+  <div class="scroll">▼ 아래로</div>
+</section>
+<section>
+  <div class="card"><p class="msg">바쁜 한 해 동안<br>함께 달려온 우리,<br>따뜻한 저녁 한 끼와<br>웃음으로 마무리해요.</p></div>
+  <div class="card"><h2>DATE</h2><p>2026년 12월 00일 (요일)<br>오후 6:30</p><small>※ 임시 문구 · 확정 후 수정</small></div>
+  <div class="card"><h2>PLACE</h2><p>장소명 (임시)<br>서울시 OO구 OO로 00</p><a class="btn no" href="https://map.naver.com" target="_blank" style="margin-top:14px">지도 보기</a></div>
+  <div class="card"><h2>DRESS CODE</h2><p>편안하지만 반짝이는 한 가지<br>✨ 포인트 아이템</p></div>
+  <div class="card">
+    <h2>RSVP</h2>
+    <p>참석 여부를 알려주세요</p>
+    <button class="yes" onclick="rsvp('참석')">🎉 참석할게요</button>
+    <button class="no" onclick="rsvp('불참')">아쉽지만 불참이에요</button>
+    <div class="ok" id="ok"></div>
+  </div>
+  <p style="color:#8f98d8;font-size:12px;padding:30px 0">Happy New Year 🥂</p>
+</section>
+</div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.2});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+function rsvp(v){const o=document.getElementById('ok');o.style.display='block';o.textContent=v==='참석'?'🎊 참석 응답이 기록되었어요!':'다음에 꼭 함께해요 🙏';localStorage.setItem('rsvp',v);if(v==='참석')burst()}
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
+const f=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*2}));
+let conf=[];
+function burst(){for(let i=0;i<120;i++)conf.push({x:W/2,y:H*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,c:`hsl(${Math.random()*360},90%,65%)`,l:100})}
+(function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.y/40+p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+conf=conf.filter(p=>p.l>0);conf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,6,8)});
+requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
