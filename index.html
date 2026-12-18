@@ -48,28 +48,17 @@ button,a.btn{display:block;width:100%;padding:16px;margin:10px 0;border:0;border
   <div class="card"><h2>DATE</h2><p>2026년 12월 00일 (요일)<br>오후 6:30</p><small>※ 임시 문구 · 확정 후 수정</small></div>
   <div class="card"><h2>PLACE</h2><p>장소명 (임시)<br>서울시 OO구 OO로 00</p><a class="btn no" href="https://map.naver.com" target="_blank" style="margin-top:14px">지도 보기</a></div>
   <div class="card"><h2>DRESS CODE</h2><p>편안하지만 반짝이는 한 가지<br>✨ 포인트 아이템</p></div>
-  <div class="card">
-    <h2>RSVP</h2>
-    <p>참석 여부를 알려주세요</p>
-    <button class="yes" onclick="rsvp('참석')">🎉 참석할게요</button>
-    <button class="no" onclick="rsvp('불참')">아쉽지만 불참이에요</button>
-    <div class="ok" id="ok"></div>
-  </div>
   <p style="color:#8f98d8;font-size:12px;padding:30px 0">Happy New Year 🥂</p>
 </section>
 </div>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')),{threshold:.2});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
-function rsvp(v){const o=document.getElementById('ok');o.style.display='block';o.textContent=v==='참석'?'🎊 참석 응답이 기록되었어요!':'다음에 꼭 함께해요 🙏';localStorage.setItem('rsvp',v);if(v==='참석')burst()}
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H;
 function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();onresize=rs;
 const f=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*2}));
-let conf=[];
-function burst(){for(let i=0;i<120;i++)conf.push({x:W/2,y:H*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-4,c:`hsl(${Math.random()*360},90%,65%)`,l:100})}
 (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
 f.forEach(p=>{p.y+=p.s;p.x+=Math.sin(p.y/40+p.d)*.5;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
-conf=conf.filter(p=>p.l>0);conf.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,6,8)});
 requestAnimationFrame(loop)})();
 </script>
 </body>
